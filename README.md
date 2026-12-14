@@ -1,5 +1,7 @@
 # NoviCheck API and MCP server
 
+[![NoviCheck MCP server](https://glama.ai/mcp/servers/b-turi/novicheck-api/badges/score.svg)](https://glama.ai/mcp/servers/b-turi/novicheck-api) [![NoviCheck MCP connector](https://glama.ai/mcp/connectors/com.novicheck/radar/badges/score.svg)](https://glama.ai/mcp/connectors/com.novicheck/radar)
+
 Live rug alarms for every new Pump.fun launch, token cards with real and fake volume, and labelled Solana wallets (creation-block buyers, wallets under one owner, volume bots, serial launchers), read straight from the chain.
 
 - Website and live radar: https://novicheck.com
@@ -78,6 +80,13 @@ Six read-only tools:
 | `label_proof` | A wallet's labels with their Merkle proof against the root attested on Solana. |
 | `trending` | Tokens ranked by real trading volume (pump or flap, 1 to 60 minutes). |
 | `alarm_feed` | New launches and new alarms: live with an API key, 10 minutes late without one. |
+
+### Try it on Glama
+
+NoviCheck is listed on Glama as an [MCP server](https://glama.ai/mcp/servers/b-turi/novicheck-api) and as a
+[connector](https://glama.ai/mcp/connectors/com.novicheck/radar). There you can browse the six tools and their quality
+score, and test the server online in the [MCP Inspector](https://glama.ai/mcp/inspector) before you add it to a client.
+AI assistants that install servers for you (Cline and others) can follow [llms-install.md](llms-install.md).
 
 ## Use it from Python
 
