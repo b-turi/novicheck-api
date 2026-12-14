@@ -6,7 +6,7 @@ import { createInterface } from "node:readline";
 
 const URL_ = process.env.NOVICHECK_MCP_URL || "https://novicheck.com/mcp";
 const KEY = process.env.NOVICHECK_KEY || "";
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 let protocol = null;
 
 const write = (obj) => process.stdout.write(JSON.stringify(obj) + "\n");

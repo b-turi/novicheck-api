@@ -1,5 +1,6 @@
-# Publishes js/novicheck-mcp to npm when a tag npm-v* is pushed. The first version needs the repository secret NPM_TOKEN
-# (an npm granular token); after that, npm's trusted publisher for this repo and workflow works without it.
+# Publishes js/novicheck-mcp to npm when a tag npm-v* is pushed. No token: npm's trusted publisher for this repository and
+# this workflow file (with "Allow npm publish") accepts the GitHub OIDC identity, and npm adds provenance on its own.
+# Trusted publishing needs npm 11.5.1+ and Node 22.14+.
 name: Publish the MCP package to npm
 on:
   push:
@@ -17,7 +18,5 @@ jobs:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
       - run: npm install -g npm@latest
-      - run: npm publish --access public --provenance
+      - run: npm publish --access public
         working-directory: js/novicheck-mcp
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

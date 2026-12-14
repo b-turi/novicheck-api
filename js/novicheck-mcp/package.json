@@ -1,6 +1,6 @@
 {
   "name": "novicheck-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "NoviCheck MCP server (stdio): Pump.fun launch alarms, token cards and labelled Solana wallets for Claude, Cursor, VS Code and other AI agents.",
   "type": "module",
   "bin": { "novicheck-mcp": "bin/novicheck-mcp.js" },
