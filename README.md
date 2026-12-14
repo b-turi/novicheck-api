@@ -7,6 +7,7 @@ Live rug alarms for every new Pump.fun launch, token cards with real and fake vo
 - Full reference: [Markdown](https://novicheck.com/api.md) · [OpenAPI 3.1](https://novicheck.com/openapi.json) · [llms-full.txt](https://novicheck.com/llms-full.txt)
 - MCP server (Streamable HTTP): `https://novicheck.com/mcp`, in the official MCP Registry as `com.novicheck/radar`
 - Free 3-day key for the live feed, no card, no account: https://novicheck.com/api
+- Packages: `pip install novicheck` (Python client and rug filter) · `npx novicheck-mcp` (the MCP server over stdio)
 
 This repository holds the docs, the OpenAPI spec, the MCP registry entry and runnable examples. The service itself runs at novicheck.com.
 
@@ -57,6 +58,16 @@ With a key, for the live feed: add "headers": {"X-API-Key": "<your key>"} next t
 claude mcp add --transport http novicheck https://novicheck.com/mcp --header "X-API-Key: $NOVICHECK_KEY"
 ```
 
+Clients that only run local (stdio) servers, such as Claude Desktop, use the npm package [`novicheck-mcp`](https://www.npmjs.com/package/novicheck-mcp), which forwards to the same server:
+
+```json
+{
+  "mcpServers": {
+    "novicheck": { "command": "npx", "args": ["-y", "novicheck-mcp"], "env": { "NOVICHECK_KEY": "" } }
+  }
+}
+```
+
 Six read-only tools:
 
 | Tool | What it returns |
@@ -67,6 +78,20 @@ Six read-only tools:
 | `label_proof` | A wallet's labels with their Merkle proof against the root attested on Solana. |
 | `trending` | Tokens ranked by real trading volume (pump or flap, 1 to 60 minutes). |
 | `alarm_feed` | New launches and new alarms: live with an API key, 10 minutes late without one. |
+
+## Use it from Python
+
+The [`novicheck`](https://pypi.org/project/novicheck/) package wraps the API and has the rug filter built in:
+
+```sh
+pip install novicheck
+```
+
+```python
+from novicheck import Client, RugFilter
+
+skip, why = RugFilter(Client()).should_skip("<mint>")
+```
 
 ## Use it over HTTP
 
