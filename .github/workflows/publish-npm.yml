@@ -18,5 +18,11 @@ jobs:
           node-version: "22"
           registry-url: "https://registry.npmjs.org"
       - run: npm install -g npm@latest
-      - run: npm publish --access public
+      - run: npm --version
+      # Verbose output shows the registry's answer when the trusted publisher login fails; lines with tokens are dropped.
+      - name: npm publish
         working-directory: js/novicheck-mcp
+        shell: bash
+        run: |
+          set -o pipefail
+          npm publish --access public --loglevel verbose 2>&1 | grep -viE "bearer|authorization|_authToken|id_token" | grep -E "oidc|OIDC|provenance|notice|error|warn|fetch (PUT|POST)|trusted"
