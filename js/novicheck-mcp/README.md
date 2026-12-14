@@ -1,0 +1,20 @@
+# novicheck-mcp
+
+The [NoviCheck](https://novicheck.com/api) MCP server for clients that start a local command. Six read-only tools:
+a Pump.fun or Flap token's alarms (`check_token`), labels for up to 100 Solana wallets (`check_wallets`), a wallet's
+record (`wallet_record`), a label's proof on Solana (`label_proof`), tokens by real volume (`trending`) and the alarm
+feed (`alarm_feed`).
+
+```json
+{
+  "mcpServers": {
+    "novicheck": { "command": "npx", "args": ["-y", "novicheck-mcp"], "env": { "NOVICHECK_KEY": "" } }
+  }
+}
+```
+
+No key needed to start. `NOVICHECK_KEY` makes the alarm feed live and raises the limits; a free 3-day key is on
+[novicheck.com/api](https://novicheck.com/api). Clients that speak Streamable HTTP can use `https://novicheck.com/mcp` directly.
+Listed in the official MCP Registry as `com.novicheck/radar`.
+
+Information from the blockchain, not investment advice. MIT licensed.

@@ -1,0 +1,15 @@
+{
+  "name": "novicheck-mcp",
+  "version": "1.0.0",
+  "description": "NoviCheck MCP server (stdio): Pump.fun launch alarms, token cards and labelled Solana wallets for Claude, Cursor, VS Code and other AI agents.",
+  "type": "module",
+  "bin": { "novicheck-mcp": "bin/novicheck-mcp.js" },
+  "files": ["bin", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "mcpName": "com.novicheck/radar",
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "pump.fun", "pumpfun", "solana", "rug check", "memecoin", "trading bot"],
+  "homepage": "https://novicheck.com/api",
+  "repository": { "type": "git", "url": "git+https://github.com/b-turi/novicheck-api.git", "directory": "js/novicheck-mcp" },
+  "bugs": { "url": "https://github.com/b-turi/novicheck-api/issues" },
+  "license": "MIT"
+}

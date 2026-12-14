@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "novicheck"
+version = "1.0.0"
+description = "Live Pump.fun launch alarms, token cards and labelled Solana wallets, read from the chain (NoviCheck API client)."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.8"
+dependencies = ["requests>=2.28"]
+keywords = ["pump.fun", "pumpfun", "solana", "rug check", "bundle", "trading bot", "sniper bot", "memecoin", "api"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Office/Business :: Financial",
+  "Intended Audience :: Developers",
+]
+
+[project.urls]
+Homepage = "https://novicheck.com/api"
+Documentation = "https://novicheck.com/api.md"
+Source = "https://github.com/b-turi/novicheck-api"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/novicheck"]
