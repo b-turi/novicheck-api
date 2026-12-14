@@ -25,4 +25,4 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          npm publish --access public --loglevel verbose 2>&1 | grep -viE "bearer|authorization|_authToken|id_token" | grep -E "oidc|OIDC|provenance|notice|error|warn|fetch (PUT|POST)|trusted"
+          npm stage publish --access public --loglevel verbose 2>&1 | grep -viE "bearer|authorization|_authToken|id_token" | grep -E "oidc|OIDC|provenance|notice|error|warn|fetch (PUT|POST)|trusted"
