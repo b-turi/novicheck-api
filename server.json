@@ -7,7 +7,8 @@
   "websiteUrl": "https://novicheck.com/api",
   "repository": {
     "url": "https://github.com/b-turi/novicheck-api",
-    "source": "github"
+    "source": "github",
+    "id": "1496159457"
   },
   "remotes": [
     {
