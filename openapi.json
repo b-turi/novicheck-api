@@ -1,0 +1,1008 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "NoviCheck API",
+        "version": "1.0.20261214",
+        "summary": "Pump.fun launch alarms, token cards and labelled Solana wallets, read from the chain.",
+        "description": "Live rug alarms for every new Pump.fun launch, token cards with real and fake volume, and labelled Solana wallets (creation-block buyers, wallets under one owner, volume bots, serial launchers), read straight from the chain.\n\nFree tier without a key. Two ways. On https://novicheck.com/api, with no account and no Telegram: pay in USDC on Solana from a wallet such as Phantom; the key shows on the page a minute after, with a private link that renews or replaces it. Or send /api to @novicheckRadarBot in Telegram (https://t.me/novicheckRadarBot?start=api) and pay in Telegram Stars or USDC. Each payment adds 30 days.\n\nMCP server: https://novicheck.com/mcp\n\nAlarm ids:\n- `group` (danger): Wallets under one control (they signed transactions together) bought a big share of it.\n- `selfprice` (danger): Its pool was filled in the launch second: that money, not trading, made its market cap.\n- `devbuy` (danger): The creator bought half the supply or more at launch.\n- `bundle` (danger): 3 or more wallets bought in the block the token was created.\n- `volume` (danger): A known volume bot, Pump.fun's Mayhem agent, or one looping wallet trades it.\n- `creator` (warning): The creator's wallet has sold.\n- `early` (warning): Half or more of the first-30-second buys were sold.\n- `holders` (danger): token cards only. 3 wallets or fewer (pools left out) hold 80% or more of the supply.\n- `split` (danger): token cards only. Several of the 20 biggest holders hold exactly the same amount: one owner, many wallets.\n- `moved` (danger): token cards only. The creator moved 5% or more of the supply to other wallets without selling.\n- `top10` (warning): token cards only. After its second minute, the 10 biggest wallets hold 35% or more of the supply.\n- `serial` (warning): token cards only. The wallet that launched it launched 5 or more tokens in the days NoviCheck has on record (up to 30).\n- `copycat` (warning): token cards only. 2 or more earlier launches used the same image.\n- `reused` (warning): token cards only. Its X account, Telegram group or website was used by other launches in 7 days (danger at 3 or more).\n- `funder` (warning): token cards only. The wallet that funded its launcher funded 5 to 199 launch wallets.\n- `tax` (warning): token cards only. Flap tokens: a buy or sell tax of 5% or more (danger at 10% or more).\n\nWallet labels:\n- `launch_block_buyer`: Bought in the creation block of 10 or more launches in 7 days, not as their creator.\n- `one_control`: Signed transactions together with other wallets, in a group that bought 10% or more of a launch. Evidence: the shared transactions.\n- `volume_bot`: Traded in loops (4+ buys and 4+ sells within 10 minutes) on tokens in the last 7 days.\n- `serial_launcher`: Launched many tokens in 30 days, often under fresh creator addresses.\n- `launch_service`: Pays for the launches of many different creators.\n- `launcher_funder`: Funded 5 to 199 launch wallets.\n- `busy_funder`: Funded 200 or more launch wallets (often an exchange or a service).\n\nNoviCheck states facts read from the chain; it never tells anyone to buy or sell.",
+        "contact": {
+            "name": "NoviCheck",
+            "url": "https://novicheck.com/api"
+        },
+        "termsOfService": "https://novicheck.com/api#faq"
+    },
+    "externalDocs": {
+        "description": "Docs, live demo and pricing",
+        "url": "https://novicheck.com/api"
+    },
+    "servers": [
+        {
+            "url": "https://novicheck.com"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Alarm feed"
+        },
+        {
+            "name": "Tokens"
+        },
+        {
+            "name": "Wallets"
+        }
+    ],
+    "paths": {
+        "/api/v1/feed": {
+            "get": {
+                "operationId": "getFeed",
+                "summary": "The live alarm feed: every new Pump.fun launch with its alarms, then every new alarm",
+                "description": "Every new Pump.fun launch with its alarms, then every new alarm on it, as numbered events.\n\nAccess: API and Business keys.\n\nThe answer is { plan, next, oldest, events }. Ask again with since=next every 1 to 3 seconds. A launch event comes once per token, about 6 seconds after its creation; an alarm event carries only the alarms that are new, and all_alarms lists every alarm the token has. seq only grows, also across restarts. Without a key the answer is 401: build against /api/v1/feed/demo.",
+                "tags": [
+                    "Alarm feed"
+                ],
+                "parameters": [
+                    {
+                        "name": "since",
+                        "in": "query",
+                        "required": false,
+                        "description": "The last seq you have. -1 starts from now; 0 gives the oldest events kept (the last 60,000).",
+                        "schema": {
+                            "type": "integer",
+                            "default": 0,
+                            "minimum": -1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "Events per answer, 1 to 1,000 (500 by default).",
+                        "schema": {
+                            "type": "integer",
+                            "default": 500,
+                            "minimum": 1,
+                            "maximum": 1000
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                },
+                                "example": {
+                                    "plan": "api",
+                                    "next": 78,
+                                    "oldest": 1,
+                                    "events": [
+                                        {
+                                            "seq": 78,
+                                            "t": 1797209015.1,
+                                            "type": "launch",
+                                            "venue": "pump",
+                                            "token": "EeEYL2s4Ktp6wb5Wr1fcGAZ3kn8Gysdt1Nu2uWokjqtZ",
+                                            "name": "Brave Rocket",
+                                            "symbol": "BRAVEROC",
+                                            "age_s": 6,
+                                            "mcap_usd": 1278,
+                                            "buyers": 4,
+                                            "volume_sol": 0.382,
+                                            "real_volume": 0.209,
+                                            "alarms": [
+                                                {
+                                                    "id": "volume",
+                                                    "level": "danger",
+                                                    "label": "Pump.fun's Mayhem agent trades it"
+                                                }
+                                            ],
+                                            "all_alarms": [
+                                                "volume"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is wrong: the answer says which.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The key is unknown or has run out, or the feed was asked without a key.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Over your plan's limit: wait the Retry-After seconds, or a day for wallet checks.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Seconds to wait."
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "ApiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/feed/demo": {
+            "get": {
+                "operationId": "getFeedDemo",
+                "summary": "The feed's shape, 10 minutes late, free",
+                "description": "The feed's 20 newest events that are at least 10 minutes old: its shape, to build against before you buy a key.\n\nAccess: Free.",
+                "tags": [
+                    "Alarm feed"
+                ],
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                },
+                                "example": {
+                                    "note": "Delayed 10 minutes. \u2026",
+                                    "events": [
+                                        {
+                                            "seq": 78,
+                                            "t": 1797209015.1,
+                                            "type": "launch",
+                                            "venue": "pump",
+                                            "token": "EeEYL2s4Ktp6wb5Wr1fcGAZ3kn8Gysdt1Nu2uWokjqtZ",
+                                            "name": "Brave Rocket",
+                                            "symbol": "BRAVEROC",
+                                            "age_s": 6,
+                                            "mcap_usd": 1278,
+                                            "buyers": 4,
+                                            "volume_sol": 0.382,
+                                            "real_volume": 0.209,
+                                            "alarms": [
+                                                {
+                                                    "id": "volume",
+                                                    "level": "danger",
+                                                    "label": "Pump.fun's Mayhem agent trades it"
+                                                }
+                                            ],
+                                            "all_alarms": [
+                                                "volume"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is wrong: the answer says which.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Over your plan's limit: wait the Retry-After seconds, or a day for wallet checks.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Seconds to wait."
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {},
+                    {
+                        "ApiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/token/{address}": {
+            "get": {
+                "operationId": "getToken",
+                "summary": "A token's card: alarms, real and fake volume, early buyers, holders, the creator's record",
+                "description": "A token's full card, the same as on the site: alarms, real and fake volume, early buyers, holders, the creator's record, similar launches.\n\nAccess: Cards a second, at most: Free 1, API 2, Business 5 (in bursts; paid keys come first).\n\nPaid keys come first: at a busy moment their cards wait a few seconds. Otherwise a card request gets a 429 with Retry-After: try again a little later. For a launch older than 24 hours, recorded says what was kept. The card holds chart series (path, path_fine, ticks); a bot that only needs the alarms reads flags.",
+                "tags": [
+                    "Tokens"
+                ],
+                "parameters": [
+                    {
+                        "name": "address",
+                        "in": "path",
+                        "required": true,
+                        "description": "A Pump.fun token (Solana) or a Flap token (BNB Chain, 0x\u2026).",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                },
+                                "example": {
+                                    "mint": "\u2026",
+                                    "venue": "pump",
+                                    "flags": [
+                                        {
+                                            "id": "bundle",
+                                            "level": "danger",
+                                            "label": "6 wallets bought at creation"
+                                        },
+                                        {
+                                            "id": "volume",
+                                            "level": "danger",
+                                            "label": "A known volume bot trades it"
+                                        },
+                                        {
+                                            "id": "early",
+                                            "level": "warning",
+                                            "label": "97% of first-30-second buys sold"
+                                        }
+                                    ],
+                                    "\u2026": "more fields: see the endpoint"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is wrong: the answer says which.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "The key is unknown or has run out, or the feed was asked without a key.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Over your plan's limit: wait the Retry-After seconds, or a day for wallet checks.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Seconds to wait."
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {},
+                    {
+                        "ApiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/check": {
+            "get": {
+                "operationId": "checkWallets",
+                "summary": "Labels of up to 100 Solana wallets, each with its evidence",
+                "description": "Up to 100 Solana wallets at a time: their labels today, each with its evidence.\n\nAccess: Wallets a day: Free 500, API 100,000, Business 1,000,000.\n\nAlso marks what is live since the daily list was built (live: true): a volume bot seen since, or a wallet group seen since.",
+                "tags": [
+                    "Wallets"
+                ],
+                "parameters": [
+                    {
+                        "name": "wallets",
+                        "in": "query",
+                        "required": true,
+                        "description": "Solana addresses, comma-separated (100 at most).",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                },
+                                "example": {
+                                    "method": "nc-list-1",
+                                    "list_date": "2026-12-14",
+                                    "method_url": "https://novicheck.com/methodology#list",
+                                    "results": [
+                                        {
+                                            "wallet": "12V72n2AMFag8PiqmuL4V96pLJf6b4i9yWJ95dRhThJj",
+                                            "listed": true,
+                                            "labels": [
+                                                {
+                                                    "id": "launch_block_buyer",
+                                                    "count": 17,
+                                                    "days": 7,
+                                                    "evidence": {
+                                                        "launches": [
+                                                            "pzmCfpHH\u2026pump",
+                                                            "\u2026"
+                                                        ]
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is wrong: the answer says which.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Over your plan's limit: wait the Retry-After seconds, or a day for wallet checks.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Seconds to wait."
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {},
+                    {
+                        "ApiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/list": {
+            "get": {
+                "operationId": "getList",
+                "summary": "The NoviCheck list: every labelled wallet with its evidence",
+                "description": "The NoviCheck list: every labelled wallet with its evidence. Rebuilt daily at 02:15 UTC; with a key, every hour.\n\nAccess: Free, with the line \"data: NoviCheck (novicheck.com)\" where you show it.",
+                "tags": [
+                    "Wallets"
+                ],
+                "parameters": [
+                    {
+                        "name": "label",
+                        "in": "query",
+                        "required": false,
+                        "description": "Only one label, e.g. one_control or launch_block_buyer.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "launch_block_buyer",
+                                "one_control",
+                                "volume_bot",
+                                "serial_launcher",
+                                "launch_service",
+                                "launcher_funder",
+                                "busy_funder"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "format",
+                        "in": "query",
+                        "required": false,
+                        "description": "csv for wallet,label,count,days rows (json by default).",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "json",
+                                "csv"
+                            ],
+                            "default": "json"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                },
+                                "example": {
+                                    "method": "nc-list-1",
+                                    "date": "2026-12-14",
+                                    "wallets": 24609,
+                                    "counts": {
+                                        "launch_block_buyer": 2653,
+                                        "serial_launcher": 18903,
+                                        "launcher_funder": 1261,
+                                        "volume_bot": 872,
+                                        "launch_service": 1954,
+                                        "one_control": 406,
+                                        "busy_funder": 67
+                                    },
+                                    "terms": "Free to use with attribution: \"data: NoviCheck (novicheck.com)\". \u2026",
+                                    "entries": [
+                                        {
+                                            "wallet": "122eSrW3q186guAdTbXXzdqPYKE2fqBb1F97Hfkn5J8a",
+                                            "labels": [
+                                                {
+                                                    "id": "serial_launcher",
+                                                    "count": 7,
+                                                    "evidence": {
+                                                        "snapshot": 1797213600,
+                                                        "proof": "/api/v1/proof/122eSrW3q186guAdTbXXzdqPYKE2fqBb1F97Hfkn5J8a"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        "\u2026"
+                                    ]
+                                }
+                            },
+                            "text/csv": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "example": "wallet,label,count,days\n122eSrW3q186guAdTbXXzdqPYKE2fqBb1F97Hfkn5J8a,serial_launcher,7,\n"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is wrong: the answer says which.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Over your plan's limit: wait the Retry-After seconds, or a day for wallet checks.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Seconds to wait."
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Starting up or building the list: try again in a few seconds.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {},
+                    {
+                        "ApiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/wallet/{address}": {
+            "get": {
+                "operationId": "getWallet",
+                "summary": "A wallet's record as a Pump.fun launcher and as a funder",
+                "description": "A wallet's record as a launcher and as a funder: the launches it paid for, who funded it, the wallets it funded, and how those launches did.\n\nAccess: Free.",
+                "tags": [
+                    "Wallets"
+                ],
+                "parameters": [
+                    {
+                        "name": "address",
+                        "in": "path",
+                        "required": true,
+                        "description": "A Solana wallet.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                },
+                                "example": {
+                                    "method": "nc-reputation-2",
+                                    "wallet": "125GGnVDpAxizNFSRhfqeGaBNwNCgBJhcHeym7FqQesA",
+                                    "window_days": 30,
+                                    "as_launcher": {
+                                        "launches": 8,
+                                        "distinct_creators": 1,
+                                        "n": 8,
+                                        "collapsed": 0,
+                                        "doubled": 0,
+                                        "tokens": [
+                                            {
+                                                "token": "CevA21a4woZyvFi3iNwRYPngAPtU8ip1ZvyMqaR2pump",
+                                                "launched_at": 1796672083
+                                            },
+                                            "\u2026"
+                                        ]
+                                    },
+                                    "funded_by": {
+                                        "wallet": "HnAakGgzWjV6RvDwcmx63HGh1K1ubj9SA635N2hZbDYQ",
+                                        "sol": 0.77,
+                                        "at": 1796287509
+                                    },
+                                    "busy_wallet": false,
+                                    "as_funder": {
+                                        "wallets_funded": 0,
+                                        "launches_by_them": 0,
+                                        "n": 0,
+                                        "collapsed": 0,
+                                        "doubled": 0,
+                                        "wallets": []
+                                    },
+                                    "labels": [
+                                        {
+                                            "id": "serial_launcher",
+                                            "text": "Launched 8 tokens in 30 days",
+                                            "evidence": [
+                                                "CevA21a4woZyvFi3iNwRYPngAPtU8ip1ZvyMqaR2pump",
+                                                "\u2026"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is wrong: the answer says which.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Over your plan's limit: wait the Retry-After seconds, or a day for wallet checks.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Seconds to wait."
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {},
+                    {
+                        "ApiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/proof/{address}": {
+            "get": {
+                "operationId": "getProof",
+                "summary": "A wallet's labels with their Merkle proof against the root attested on Solana",
+                "description": "A wallet's launcher labels with their Merkle proof against the root NoviCheck attests on Solana every hour.\n\nAccess: Free.\n\nThe answer says how to check it (how_to_verify) and where the root is on chain (on_chain.attestation, on_chain.tx).",
+                "tags": [
+                    "Wallets"
+                ],
+                "parameters": [
+                    {
+                        "name": "address",
+                        "in": "path",
+                        "required": true,
+                        "description": "A Solana wallet.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                },
+                                "example": {
+                                    "wallet": "12NC7q8yLVxJLPnVR9uMop4goEkv4eMW7FGRp1Awm6xU",
+                                    "root": "119304bf5429\u202602a7cd",
+                                    "labels": [
+                                        {
+                                            "leaf": "\u2026|launch_service|\u2026",
+                                            "label": "launch_service",
+                                            "leaf_hash": "e8026a1af3dd\u2026d71557",
+                                            "proof": [
+                                                "e7ff0440\u2026",
+                                                "d6e5c0e2\u2026",
+                                                "\u2026"
+                                            ]
+                                        }
+                                    ],
+                                    "on_chain": {
+                                        "cluster": "mainnet-beta",
+                                        "attestation": "9eiyUzku\u20263AgF",
+                                        "tx": "3nKeQNnB\u2026CpYnJ"
+                                    },
+                                    "how_to_verify": "leaf_hash = sha256(0x00 || leaf); for each p in proof: h = sha256(0x01 || min(h, p) || max(h, p)); \u2026"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is wrong: the answer says which.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Over your plan's limit: wait the Retry-After seconds, or a day for wallet checks.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Seconds to wait."
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Starting up or building the list: try again in a few seconds.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {},
+                    {
+                        "ApiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/trending": {
+            "get": {
+                "operationId": "getTrending",
+                "summary": "Tokens ranked by real trading volume (wash trading left out)",
+                "description": "Tokens ranked by real trading volume: the creator, creation-block buyers, volume bots and looping wallets left out.\n\nAccess: Free.",
+                "tags": [
+                    "Tokens"
+                ],
+                "parameters": [
+                    {
+                        "name": "venue",
+                        "in": "query",
+                        "required": false,
+                        "description": "pump (Solana) or flap (BNB Chain); pump by default.",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "pump",
+                                "flap"
+                            ],
+                            "default": "pump"
+                        }
+                    },
+                    {
+                        "name": "window",
+                        "in": "query",
+                        "required": false,
+                        "description": "1m to 60m in whole minutes, or 1h (5m by default).",
+                        "schema": {
+                            "type": "string",
+                            "default": "5m",
+                            "pattern": "^([1-9]|[1-5][0-9]|60)m$|^1h$"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "required": false,
+                        "description": "1 to 100 (30 by default).",
+                        "schema": {
+                            "type": "integer",
+                            "default": 30,
+                            "minimum": 1,
+                            "maximum": 100
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                },
+                                "example": {
+                                    "method": "nc-trending-1",
+                                    "venue": "pump",
+                                    "window": "5m",
+                                    "currency": "SOL",
+                                    "generated_at": 1797209015,
+                                    "items": [
+                                        {
+                                            "rank": 1,
+                                            "token": "99CkwwB4QAK54Pta3CThcb6ozddyEqm9ZkXv8CpKpump",
+                                            "symbol": "FORTHNITE",
+                                            "age_s": 722,
+                                            "real_volume": 532.933,
+                                            "real_traders": 776,
+                                            "net_real_inflow": -14.559,
+                                            "alarms": [
+                                                "bundle",
+                                                "volume",
+                                                "early"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is wrong: the answer says which.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Over your plan's limit: wait the Retry-After seconds, or a day for wallet checks.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Seconds to wait."
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {},
+                    {
+                        "ApiKey": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/receipt": {
+            "get": {
+                "operationId": "getReceipt",
+                "summary": "An X post's receipt: what a token's wallets did before and after the post",
+                "description": "An X post's receipt: what a Pump.fun token's wallets did before and after the post named it, read from the chain.\n\nAccess: Free.",
+                "tags": [
+                    "Tokens"
+                ],
+                "parameters": [
+                    {
+                        "name": "post",
+                        "in": "query",
+                        "required": true,
+                        "description": "The X post's link or id.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "token",
+                        "in": "query",
+                        "required": false,
+                        "description": "The token, if the post does not name it.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                },
+                                "example": {
+                                    "symbol": "WOT",
+                                    "before_s": 600,
+                                    "after_s": 600,
+                                    "recent_buyers": 237,
+                                    "recent_sold_share": 0.286,
+                                    "new_buyers": 140,
+                                    "creator_sell_sol": 0.0,
+                                    "mcap_sol_before": 758.33,
+                                    "mcap_sol_after": 697.71,
+                                    "source": "chain"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "A parameter is wrong: the answer says which.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Over your plan's limit: wait the Retry-After seconds, or a day for wallet checks.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                },
+                                "description": "Seconds to wait."
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {},
+                    {
+                        "ApiKey": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "ApiKey": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "X-API-Key",
+                "description": "A NoviCheck API or Business key. Two ways. On https://novicheck.com/api, with no account and no Telegram: pay in USDC on Solana from a wallet such as Phantom; the key shows on the page a minute after, with a private link that renews or replaces it. Or send /api to @novicheckRadarBot in Telegram (https://t.me/novicheckRadarBot?start=api) and pay in Telegram Stars or USDC. Each payment adds 30 days."
+            }
+        },
+        "schemas": {
+            "Error": {
+                "type": "object",
+                "properties": {
+                    "error": {
+                        "type": "string"
+                    },
+                    "detail": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.novicheck/radar",
+  "title": "NoviCheck",
+  "description": "Live Pump.fun launch alarms, token cards and labelled Solana wallets, read from the chain.",
+  "version": "1.0.0",
+  "websiteUrl": "https://novicheck.com/api",
+  "repository": {
+    "url": "https://github.com/b-turi/novicheck-api",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://novicheck.com/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Optional NoviCheck API key (novicheck.com/api) for the live alarm feed and higher limits.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+# NoviCheck API and MCP server
+
+Live rug alarms for every new Pump.fun launch, token cards with real and fake volume, and labelled Solana wallets (creation-block buyers, wallets under one owner, volume bots, serial launchers), read straight from the chain.
+
+- Website and live radar: https://novicheck.com
+- API page, pricing and keys: https://novicheck.com/api
+- Full reference: [Markdown](https://novicheck.com/api.md) · [OpenAPI 3.1](https://novicheck.com/openapi.json) · [llms-full.txt](https://novicheck.com/llms-full.txt)
+- MCP server (Streamable HTTP): `https://novicheck.com/mcp`
+
+This repository holds the docs, the OpenAPI spec, the MCP registry entry and runnable examples. The service itself runs at novicheck.com.
+
+## What it is for
+
+- A sniper or trading bot skips a new Pump.fun launch when it has a bundle, a one-owner wallet group or a volume bot, before it buys.
+- A copy-trading bot or a wallet tracker checks wallets against the NoviCheck list (up to 100 a call).
+- A terminal, a screener or a Telegram/Discord bot shows a token's alarms and how much of its volume is real.
+- A trending list ranks tokens by real volume, with the creator, creation-block buyers, volume bots and looping wallets left out.
+- An AI agent answers "is this Pump.fun token a rug?" with facts from the chain, through the MCP server.
+
+## Use it from an AI agent (MCP)
+
+No key needed to start. Claude Code:
+
+```sh
+claude mcp add --transport http novicheck https://novicheck.com/mcp
+```
+
+Cursor (`~/.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "novicheck": {
+      "url": "https://novicheck.com/mcp"
+    }
+  }
+}
+```
+
+VS Code (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "novicheck": {
+      "type": "http",
+      "url": "https://novicheck.com/mcp"
+    }
+  }
+}
+```
+
+With a key, for the live feed: add "headers": {"X-API-Key": "<your key>"} next to "url" (Cursor, VS Code), `--header "X-API-Key: $NOVICHECK_KEY"` in Claude Code. Claude Code with a key:
+
+```sh
+claude mcp add --transport http novicheck https://novicheck.com/mcp --header "X-API-Key: $NOVICHECK_KEY"
+```
+
+Six read-only tools:
+
+| Tool | What it returns |
+|---|---|
+| `check_token` | A Pump.fun or Flap token's alarms, real and fake volume, early buyers, holders and creator record (the card without its chart series). |
+| `check_wallets` | Labels and evidence for up to 100 Solana wallets. |
+| `wallet_record` | A wallet's record as a launcher and as a funder. |
+| `label_proof` | A wallet's labels with their Merkle proof against the root attested on Solana. |
+| `trending` | Tokens ranked by real trading volume (pump or flap, 1 to 60 minutes). |
+| `alarm_feed` | New launches and new alarms: live with an API key, 10 minutes late without one. |
+
+## Use it over HTTP
+
+Base URL `https://novicheck.com/api/v1`. Free calls need no key; send a key as the `X-API-Key` header.
+
+| Endpoint | What it returns | Key |
+|---|---|---|
+| `GET /api/v1/feed` | The live alarm feed: every new Pump.fun launch with its alarms, then every new alarm | API or Business |
+| `GET /api/v1/feed/demo` | The feed's shape, 10 minutes late, free | not needed |
+| `GET /api/v1/token/{address}` | A token's card: alarms, real and fake volume, early buyers, holders, the creator's record | not needed |
+| `GET /api/v1/check` | Labels of up to 100 Solana wallets, each with its evidence | not needed |
+| `GET /api/v1/list` | The NoviCheck list: every labelled wallet with its evidence | not needed |
+| `GET /api/v1/wallet/{address}` | A wallet's record as a Pump.fun launcher and as a funder | not needed |
+| `GET /api/v1/proof/{address}` | A wallet's labels with their Merkle proof against the root attested on Solana | not needed |
+| `GET /api/v1/trending` | Tokens ranked by real trading volume (wash trading left out) | not needed |
+| `GET /api/v1/receipt` | An X post's receipt: what a token's wallets did before and after the post | not needed |
+
+Try it now:
+
+```sh
+curl -s "https://novicheck.com/api/v1/check?wallets=12V72n2AMFag8PiqmuL4V96pLJf6b4i9yWJ95dRhThJj"
+```
+
+## Examples
+
+| File | What it does | Key |
+|---|---|---|
+| [examples/python/feed.py](examples/python/feed.py) | Prints every new launch and alarm from the live feed | API or Business |
+| [examples/node/feed.mjs](examples/node/feed.mjs) | The same in Node 18+ | API or Business |
+| [examples/python/skip_flagged.py](examples/python/skip_flagged.py) | Keeps the alarms per token, so a trading bot can skip flagged launches | API or Business |
+| [examples/python/discord_alarms.py](examples/python/discord_alarms.py) | Posts each new alarm to a Discord channel | API or Business |
+| [examples/python/check_and_verify.py](examples/python/check_and_verify.py) | Checks wallets and verifies a label against the root attested on Solana | not needed |
+
+## Plans
+
+| Plan | Price | Token cards | Wallet checks | Alarm feed | Use of the data |
+|---|---|---|---|---|---|
+| Free | no key, no sign-up | up to 1 a second | 500 a day | demo (10 minutes late) | yes, with "data: NoviCheck (novicheck.com)" |
+| API | $39 in USDC or 2,500 Telegram Stars, 30 days | up to 2 a second in bursts, ahead of free calls | 100,000 a day | live | in your own bot, app or site |
+| Business | $149 in USDC or 10,000 Telegram Stars, 30 days | up to 5 a second in bursts, ahead of free calls | 1,000,000 a day | live | yes, and you may pass the data on |
+
+Paid keys come first for token cards; the rates are the most a key may ask for, in bursts. If paid keys start to wait, new keys stop selling (a waiting list) rather than slow down the keys already sold.
+
+Two ways. On https://novicheck.com/api, with no account and no Telegram: pay in USDC on Solana from a wallet such as Phantom; the key shows on the page a minute after, with a private link that renews or replaces it. Or send /api to @novicheckRadarBot in Telegram (https://t.me/novicheckRadarBot?start=api) and pay in Telegram Stars or USDC. Each payment adds 30 days.
+
+## Terms in short
+
+- Free use needs the line "data: NoviCheck (novicheck.com)" where you show the data. Business may pass the data on.
+- Every alarm and label is a fact seen on chain, not a judgement of anyone and never advice to buy or sell. No alarm does not mean safe.
+- A wallet listed by mistake: send `/delist <wallet>` with the reason to [@novicheckRadarBot](https://t.me/novicheckRadarBot).
+
+## License
+
+The docs and examples in this repository are MIT licensed. The data the API returns follows the terms above.
