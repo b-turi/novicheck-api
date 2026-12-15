@@ -1,5 +1,7 @@
 # NoviCheck API and MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-b-turi-novicheck-api-06b37094/badge.svg)](https://www.tensorblock.co/mcp/servers/github-b-turi-novicheck-api-06b37094)
+
 [![NoviCheck MCP server](https://glama.ai/mcp/servers/b-turi/novicheck-api/badges/score.svg)](https://glama.ai/mcp/servers/b-turi/novicheck-api) [![NoviCheck MCP connector](https://glama.ai/mcp/connectors/com.novicheck/radar/badges/score.svg)](https://glama.ai/mcp/connectors/com.novicheck/radar)
 
 Live rug alarms for every new Pump.fun launch, token cards with real and fake volume, and labelled Solana wallets (creation-block buyers, wallets under one owner, volume bots, serial launchers), read straight from the chain.

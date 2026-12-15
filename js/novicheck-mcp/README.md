@@ -1,5 +1,7 @@
 # novicheck-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-b-turi-novicheck-api-06b37094/badge.svg)](https://www.tensorblock.co/mcp/servers/github-b-turi-novicheck-api-06b37094)
+
 The [NoviCheck](https://novicheck.com/api) MCP server for clients that start a local command. Six read-only tools:
 a Pump.fun or Flap token's alarms (`check_token`), labels for up to 100 Solana wallets (`check_wallets`), a wallet's
 record (`wallet_record`), a label's proof on Solana (`label_proof`), tokens by real volume (`trending`) and the alarm
