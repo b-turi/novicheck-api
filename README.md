@@ -81,6 +81,12 @@ Six read-only tools:
 | `trending` | Tokens ranked by real trading volume (pump or flap, 1 to 60 minutes). |
 | `alarm_feed` | New launches and new alarms: live with an API key, 10 minutes late without one. |
 
+### As an agent skill
+
+[skills/novicheck/SKILL.md](skills/novicheck/SKILL.md) teaches an agent when to call NoviCheck and how to read the
+answer (alarm ids, wallet labels, "no alarm does not mean safe"). Install it with `npx skills add b-turi/novicheck-api`,
+or copy the folder into your agent's skills directory (for Claude Code: `~/.claude/skills/`).
+
 ### Try it on Glama
 
 NoviCheck is listed on Glama as an [MCP server](https://glama.ai/mcp/servers/b-turi/novicheck-api) and as a
