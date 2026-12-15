@@ -140,12 +140,12 @@ curl -s "https://novicheck.com/api/v1/check?wallets=12V72n2AMFag8PiqmuL4V96pLJf6
 | Plan | Price | Token cards | Wallet checks | Alarm feed | Use of the data |
 |---|---|---|---|---|---|
 | Free | no key, no sign-up | up to 1 a second | 500 a day | demo (10 minutes late) | yes, with "data: NoviCheck (novicheck.com)" |
-| API | $39 in USDC or 2,500 Telegram Stars, 30 days | up to 2 a second in bursts, ahead of free calls | 100,000 a day | live | in your own bot, app or site |
-| Business | $199 in USDC or 10,000 Telegram Stars, 30 days | up to 5 a second in bursts, ahead of free calls | 1,000,000 a day | live | yes, and you may pass the data on |
+| API | $39 in USDC or 2,500 Telegram Stars, 30 days; or $399 in USDC for a year | up to 2 a second in bursts, ahead of free calls | 100,000 a day | live | in your own bot, app or site |
+| Business | $199 in USDC or 10,000 Telegram Stars, 30 days; or $1,999 in USDC for a year | up to 5 a second in bursts, ahead of free calls | 1,000,000 a day | live | yes, and you may pass the data on |
 
 Paid keys come first for token cards; the rates are the most a key may ask for, in bursts. If paid keys start to wait, new keys stop selling (a waiting list) rather than slow down the keys already sold.
 
-Two ways. On https://novicheck.com/api, with no account and no Telegram: pay in USDC on Solana from a wallet such as Phantom; the key shows on the page a minute after, with a private link that renews or replaces it. Or send /api to @novicheckRadarBot in Telegram (https://t.me/novicheckRadarBot?start=api) and pay in Telegram Stars or USDC. Each payment adds 30 days.
+Two ways. On https://novicheck.com/api, with no account and no Telegram: pay in USDC on Solana from a wallet such as Phantom; the key shows on the page a minute after, with a private link that renews or replaces it. Or send /api to @novicheckRadarBot in Telegram (https://t.me/novicheckRadarBot?start=api) and pay in Telegram Stars or USDC. Each payment adds 30 days; on the page, USDC also pays a whole year at once (about two months free).
 
 ## Terms in short
 
