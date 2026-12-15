@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "novicheck": {
+      "type": "http",
+      "url": "https://novicheck.com/mcp"
+    }
+  }
+}

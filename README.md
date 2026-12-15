@@ -87,6 +87,15 @@ Six read-only tools:
 answer (alarm ids, wallet labels, "no alarm does not mean safe"). Install it with `npx skills add b-turi/novicheck-api`,
 or copy the folder into your agent's skills directory (for Claude Code: `~/.claude/skills/`).
 
+### As a Claude Code plugin
+
+This repository is also a Claude Code plugin marketplace: one install adds the MCP server and the skill.
+
+```bash
+claude plugin marketplace add b-turi/novicheck-api
+claude plugin install novicheck@novicheck
+```
+
 ### Try it on Glama
 
 NoviCheck is listed on Glama as an [MCP server](https://glama.ai/mcp/servers/b-turi/novicheck-api) and as a

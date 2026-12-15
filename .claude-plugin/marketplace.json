@@ -1,0 +1,12 @@
+{
+  "name": "novicheck",
+  "description": "NoviCheck: on-chain rug alarms for Pump.fun and Flap launches",
+  "owner": { "name": "NoviCheck" },
+  "plugins": [
+    {
+      "name": "novicheck",
+      "source": "./",
+      "description": "Rug alarms, real vs fake volume and Solana wallet labels for Pump.fun and Flap tokens (MCP server + skill)"
+    }
+  ]
+}
