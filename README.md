@@ -148,6 +148,7 @@ curl -s "https://novicheck.com/api/v1/check?wallets=12V72n2AMFag8PiqmuL4V96pLJf6
 | [examples/python/skip_flagged.py](examples/python/skip_flagged.py) | Keeps the alarms per token, so a trading bot can skip flagged launches | API or Business |
 | [examples/python/discord_alarms.py](examples/python/discord_alarms.py) | Posts each new alarm to a Discord channel | API or Business |
 | [examples/python/check_and_verify.py](examples/python/check_and_verify.py) | Checks wallets and verifies a label against the root attested on Solana | not needed |
+| [examples/chainstack-pumpfun-bot](examples/chainstack-pumpfun-bot) | A pre-buy check for [Chainstack's pump.fun bot](https://github.com/chainstacklabs/pumpfun-bonkfun-bot): skips coins with the alarms you choose | free, or a key for more |
 | [b-turi/pump-fun-rug-filter](https://github.com/b-turi/pump-fun-rug-filter) | A drop-in rug filter for Pump.fun trading bots (Python): skip launches with the alarms you choose | free, or a key for live |
 
 ## Plans
