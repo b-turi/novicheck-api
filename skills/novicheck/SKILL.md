@@ -1,6 +1,6 @@
 ---
 name: novicheck
-description: Check a Pump.fun (Solana) or Flap (BNB Chain) token, or Solana wallets, for on-chain rug signals with NoviCheck. Use when the user asks whether a memecoin is a rug or bundled, who is behind a token's buys, whether a wallet is a sniper, bundler, volume bot or serial launcher, or wants tokens ranked by real (not bot) volume. Read-only; no key needed on the free tier.
+description: Check a Pump.fun (Solana) or Flap (BNB Chain) token, or Solana wallets, for on-chain rug signals with NoviCheck. Use when the user asks whether a memecoin is a rug or bundled, whether many of a token's wallets are under one control, who is behind its buys, whether a wallet is a sniper, bundler, volume bot or serial launcher, or wants tokens ranked by real (not bot) volume. Read-only; no key needed on the free tier.
 ---
 
 # NoviCheck: on-chain rug signals for Pump.fun and Flap
@@ -9,7 +9,7 @@ NoviCheck reads every Pump.fun (Solana) and Flap (BNB Chain) launch straight fro
 
 ## When to use
 
-- "Is this Pump.fun / Flap token a rug?", "Was it bundled?", "Did the dev sell?", "How much of its volume is real?"
+- "Is this Pump.fun / Flap token a rug?", "Are many of its wallets under one control?", "Was it bundled?", "Did the dev sell?", "How much of its volume is real?"
 - "Is this wallet a sniper / bundler / volume bot / serial launcher?" (Solana wallets, up to 100 at a time)
 - "What is trending on Pump.fun by real volume?"
 

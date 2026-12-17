@@ -2,7 +2,7 @@
 
 A check for the `filters.checks` hook of [chainstacklabs/pumpfun-bonkfun-bot](https://github.com/chainstacklabs/pumpfun-bonkfun-bot). Just before the bot buys, it asks NoviCheck about the coin and skips it when the coin has an alarm on your list.
 
-The bot's own `top_holders` counts wallets. This one also catches one owner behind many wallets: wallets that signed transactions together, or that bought in the block the coin was created.
+The bot's own `top_holders` counts wallets. This one also catches many wallets under one control (they signed transactions together), wallets that bought in the block the coin was created, and more.
 
 ## Set it up
 

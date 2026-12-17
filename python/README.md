@@ -1,7 +1,7 @@
 # novicheck
 
 Python client for the [NoviCheck API](https://novicheck.com/api): live alarms for every new Pump.fun launch
-(bundles at creation, wallets under one owner, big dev buys, volume bots, the creator selling), token cards with
+(many wallets under one control, bundles at creation, big dev buys, volume bots, the creator selling and more), token cards with
 real and fake volume, and labelled Solana wallets with evidence.
 
 ```sh

@@ -6,7 +6,7 @@
     {
       "name": "novicheck",
       "source": "./",
-      "description": "Rug alarms, real vs fake volume and Solana wallet labels for Pump.fun and Flap tokens (MCP server + skill)"
+      "description": "Rug alarms (many wallets under one control, bundles, dev sells and more), real vs fake volume and Solana wallet labels for Pump.fun and Flap tokens (MCP server + skill)"
     }
   ]
 }

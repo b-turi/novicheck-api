@@ -2,7 +2,7 @@
 
 [![NoviCheck MCP server](https://glama.ai/mcp/servers/b-turi/novicheck-api/badges/score.svg)](https://glama.ai/mcp/servers/b-turi/novicheck-api) [![NoviCheck MCP connector](https://glama.ai/mcp/connectors/com.novicheck/radar/badges/score.svg)](https://glama.ai/mcp/connectors/com.novicheck/radar)
 
-Live rug alarms for every new Pump.fun launch, token cards with real and fake volume, and labelled Solana wallets (creation-block buyers, wallets under one owner, volume bots, serial launchers), read straight from the chain.
+Live rug alarms for every new Pump.fun launch, token cards with real and fake volume, and labelled Solana wallets (many wallets under one control, creation-block buyers, volume bots, serial launchers and more), read straight from the chain.
 
 - Website and live radar: https://novicheck.com
 - API page, pricing and keys: https://novicheck.com/api
@@ -15,7 +15,7 @@ This repository holds the docs, the OpenAPI spec, the MCP registry entry and run
 
 ## What it is for
 
-- A sniper or trading bot skips a new Pump.fun launch when it has a bundle, a one-owner wallet group or a volume bot, before it buys.
+- A sniper or trading bot skips a new Pump.fun launch when many of its buyers are under one control, when it has a bundle, a volume bot or more, before it buys.
 - A copy-trading bot or a wallet tracker checks wallets against the NoviCheck list (up to 100 a call).
 - A terminal, a screener or a Telegram/Discord bot shows a token's alarms and how much of its volume is real.
 - A trending list ranks tokens by real volume, with the creator, creation-block buyers, volume bots and looping wallets left out.
@@ -74,7 +74,7 @@ Six read-only tools:
 
 | Tool | What it returns |
 |---|---|
-| `check_token` | A Pump.fun or Flap token's alarms, real and fake volume, early buyers, holders and creator record (the card without its chart series). |
+| `check_token` | A Pump.fun or Flap token's alarms (many wallets under one control, bundles, dev sells and more), real and fake volume, early buyers, holders and creator record (the card without its chart series). |
 | `check_wallets` | Labels and evidence for up to 100 Solana wallets. |
 | `wallet_record` | A wallet's record as a launcher and as a funder. |
 | `label_proof` | A wallet's labels with their Merkle proof against the root attested on Solana. |

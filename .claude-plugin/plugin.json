@@ -1,7 +1,7 @@
 {
   "name": "novicheck",
   "displayName": "NoviCheck",
-  "description": "On-chain rug alarms for Pump.fun (Solana) and Flap (BNB Chain) tokens: first-block bundles, linked wallet clusters, volume bots, dev sells and more, real versus fake volume, and evidence-backed labels for Solana wallets. Adds the NoviCheck MCP server (read-only, no key needed) and a skill that reads its answers.",
+  "description": "On-chain rug alarms for Pump.fun (Solana) and Flap (BNB Chain) tokens: many wallets under one control, first-block bundles, volume bots, dev sells and more, real versus fake volume, and evidence-backed labels for Solana wallets. Adds the NoviCheck MCP server (read-only, no key needed) and a skill that reads its answers.",
   "author": { "name": "NoviCheck", "url": "https://novicheck.com" },
   "homepage": "https://novicheck.com/api",
   "repository": "https://github.com/b-turi/novicheck-api",

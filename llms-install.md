@@ -49,8 +49,8 @@ a Pump.fun mint the user gives you.
 
 ## What the tools do
 
-- `check_token`: a Pump.fun or Flap token's alarms (bundle, wallet group, big dev buy, volume bot, creator sold), real
-  and fake volume, early buyers, holders and the creator's record.
+- `check_token`: a Pump.fun or Flap token's alarms (many wallets under one control, bundle, big dev buy, volume bot, creator sold
+  and more), real and fake volume, early buyers, holders and the creator's record.
 - `check_wallets`: labels and evidence for up to 100 Solana wallets.
 - `wallet_record`: a wallet's record as a launcher and as a funder.
 - `label_proof`: a wallet's labels with their Merkle proof against the root attested on Solana.
