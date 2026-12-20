@@ -16,7 +16,7 @@ This repository holds the docs, the OpenAPI spec, the MCP registry entry and run
 ## What it is for
 
 - A sniper or trading bot skips a new Pump.fun launch when many of its buyers are under one control, when it has a bundle, a volume bot or more, before it buys.
-- A copy-trading bot or a wallet tracker checks wallets against the NoviCheck list (up to 100 a call).
+- A copy-trading bot or a wallet tracker checks wallets against the NoviCheck list (up to 100 a call with a key, 10 without one).
 - A terminal, a screener or a Telegram/Discord bot shows a token's alarms and how much of its volume is real.
 - A trending list ranks tokens by real volume, with the creator, creation-block buyers, volume bots and looping wallets left out.
 - An AI agent answers "is this Pump.fun token a rug?" with facts from the chain, through the MCP server.
@@ -75,7 +75,7 @@ Six read-only tools:
 | Tool | What it returns |
 |---|---|
 | `check_token` | A Pump.fun or Flap token's alarms (many wallets under one control, bundles, dev sells and more), real and fake volume, early buyers, holders and creator record (the card without its chart series). |
-| `check_wallets` | Labels and evidence for up to 100 Solana wallets. |
+| `check_wallets` | Labels and evidence for Solana wallets: up to 100 a call with an API key, 10 without one. |
 | `wallet_record` | A wallet's record as a launcher and as a funder. |
 | `label_proof` | A wallet's labels with their Merkle proof against the root attested on Solana. |
 | `trending` | Tokens ranked by real trading volume (pump or flap, 1 to 60 minutes). |
@@ -126,7 +126,7 @@ Base URL `https://novicheck.com/api/v1`. Free calls need no key; send a key as t
 | `GET /api/v1/feed` | The live alarm feed: every new Pump.fun launch with its alarms, then every new alarm | API or Business |
 | `GET /api/v1/feed/demo` | The feed's shape, 10 minutes late, free | not needed |
 | `GET /api/v1/token/{address}` | A token's card: alarms, real and fake volume, early buyers, holders, the creator's record | not needed |
-| `GET /api/v1/check` | Labels of up to 100 Solana wallets, each with its evidence | not needed |
+| `GET /api/v1/check` | Labels of Solana wallets, each with its evidence: 10 a call without a key, 100 with any key (a free key takes 10 seconds on Telegram) | not needed for 10 a call |
 | `GET /api/v1/list` | The NoviCheck list: every labelled wallet with its evidence | not needed |
 | `GET /api/v1/wallet/{address}` | A wallet's record as a Pump.fun launcher and as a funder | not needed |
 | `GET /api/v1/proof/{address}` | A wallet's labels with their Merkle proof against the root attested on Solana | not needed |

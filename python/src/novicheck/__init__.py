@@ -60,7 +60,7 @@ class Client:
         return self._get(f"/token/{address}")
 
     def check(self, wallets):
-        """Labels of up to 100 Solana wallets, each with its evidence."""
+        """Labels of Solana wallets, each with its evidence: up to 100 a call with a key, 10 without one."""
         if isinstance(wallets, str):
             wallets = [wallets]
         return self._get("/check", wallets=",".join(wallets))

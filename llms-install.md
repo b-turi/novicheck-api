@@ -51,7 +51,7 @@ a Pump.fun mint the user gives you.
 
 - `check_token`: a Pump.fun or Flap token's alarms (many wallets under one control, bundle, big dev buy, volume bot, creator sold
   and more), real and fake volume, early buyers, holders and the creator's record.
-- `check_wallets`: labels and evidence for up to 100 Solana wallets.
+- `check_wallets`: labels and evidence for Solana wallets: up to 100 a call with an API key, 10 without one.
 - `wallet_record`: a wallet's record as a launcher and as a funder.
 - `label_proof`: a wallet's labels with their Merkle proof against the root attested on Solana.
 - `trending`: tokens ranked by real trading volume.

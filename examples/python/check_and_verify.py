@@ -5,7 +5,7 @@ import hashlib, requests
 API = "https://novicheck.com/api/v1"
 wallets = ["12V72n2AMFag8PiqmuL4V96pLJf6b4i9yWJ95dRhThJj"]
 
-# 1. labels of up to 100 wallets a call
+# 1. labels of up to 10 wallets a call without a key (100 with one)
 res = requests.get(f"{API}/check", timeout=10,
                    params={"wallets": ",".join(wallets)}).json()
 for w in res["results"]:

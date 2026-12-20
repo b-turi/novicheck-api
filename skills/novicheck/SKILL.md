@@ -10,7 +10,7 @@ NoviCheck reads every Pump.fun (Solana) and Flap (BNB Chain) launch straight fro
 ## When to use
 
 - "Is this Pump.fun / Flap token a rug?", "Are many of its wallets under one control?", "Was it bundled?", "Did the dev sell?", "How much of its volume is real?"
-- "Is this wallet a sniper / bundler / volume bot / serial launcher?" (Solana wallets, up to 100 at a time)
+- "Is this wallet a sniper / bundler / volume bot / serial launcher?" (Solana wallets, up to 100 at a time with a key, 10 without one)
 - "What is trending on Pump.fun by real volume?"
 
 ## How to call it
@@ -22,7 +22,7 @@ Otherwise use the REST API (base `https://novicheck.com/api/v1`, JSON):
 | Need | Call |
 |---|---|
 | One token's card: alarms (`flags`), real and fake volume, early buyers, holders, creator record | `GET /token/{address}` (Pump.fun mint, or a Flap `0x…` address) |
-| Labels for up to 100 Solana wallets, with evidence | `GET /check?wallets=addr1,addr2,…` |
+| Labels for Solana wallets, with evidence (10 a call without a key, 100 with one) | `GET /check?wallets=addr1,addr2,…` |
 | A wallet's record as launcher and funder | `GET /wallet/{address}` |
 | Tokens ranked by real volume | `GET /trending?venue=pump&window=5m&limit=30` (`venue=flap` for BNB Chain) |
 | Recent launches and alarms (10 minutes late without a key) | `GET /feed/demo` |
