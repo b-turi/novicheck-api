@@ -25,7 +25,7 @@ The bot needs no new dependency. The check sends the coin's address and your Nov
 | | Cards a day | How |
 |---|---|---|
 | No key | 50 | nothing to do |
-| Free key | 1,000 | `/freekey` to [@novicheckRadarBot](https://t.me/novicheckRadarBot?start=freekey) on Telegram |
+| Free key | 100 | `/freekey` to [@novicheckRadarBot](https://t.me/novicheckRadarBot?start=freekey) on Telegram |
 | Paid key | no daily limit | [novicheck.com/api](https://novicheck.com/api) |
 
 Put the key in the `NOVICHECK_API_KEY` environment variable.

@@ -8,7 +8,7 @@ Save this file next to the bot's `bots/` folder and list it in the bot's YAML:
           budget: 6
 
 It reads one token card from https://novicheck.com/api/v1/token/{mint}: facts seen on chain, never advice to buy or sell.
-Works without a key (50 cards a day). A free key (1,000 a day) or a paid one goes in the NOVICHECK_API_KEY variable.
+Works without a key (50 cards a day). A free key (100 a day) or a paid one goes in the NOVICHECK_API_KEY variable.
 MIT licence. Docs: https://novicheck.com/api.md
 """
 
