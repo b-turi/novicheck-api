@@ -1,12 +1,11 @@
 """NoviCheck: live Pump.fun launch alarms, token cards and labelled Solana wallets, read from the chain.
 
     from novicheck import Client
-    nc = Client()                                   # free: no key
+    nc = Client(key="nc_...")                       # or NOVICHECK_KEY; free: /freekey to @novicheckRadarBot on Telegram
     card = nc.token("PASTE_A_PUMP_FUN_MINT")        # alarms in card["flags"]
     labels = nc.check(["12V72n2AMFag8PiqmuL4V96pLJf6b4i9yWJ95dRhThJj"])
 
-    nc = Client(key="nc_...")                       # or NOVICHECK_KEY; a free 3-day key: https://novicheck.com/api
-    for event in nc.feed():                         # every new launch and every new alarm, live
+    for event in nc.feed():                         # with a paid key or the 3-day trial (https://novicheck.com/api): every new launch and every new alarm, live
         print(event["type"], event["symbol"], [a["label"] for a in event["alarms"]])
 
 Docs: https://novicheck.com/api. Free use of the data needs the line "data: NoviCheck (novicheck.com)" where you show it.
@@ -17,7 +16,7 @@ import time
 
 import requests
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __all__ = ["Client", "RugFilter", "NoviCheckError", "DEFAULT_SKIP"]
 
 BASE = "https://novicheck.com/api/v1"
@@ -60,7 +59,7 @@ class Client:
         return self._get(f"/token/{address}")
 
     def check(self, wallets):
-        """Labels of Solana wallets, each with its evidence: up to 100 a call with a key, 10 without one."""
+        """Labels of Solana wallets, each with its evidence: up to 100 a call."""
         if isinstance(wallets, str):
             wallets = [wallets]
         return self._get("/check", wallets=",".join(wallets))

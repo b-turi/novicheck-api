@@ -1,6 +1,6 @@
 ---
 name: novicheck
-description: Check a Pump.fun (Solana) or Flap (BNB Chain) token, or Solana wallets, for on-chain rug signals with NoviCheck. Use when the user asks whether a memecoin is a rug or bundled, whether many of a token's wallets are under one control, who is behind its buys, whether a wallet is a sniper, bundler, volume bot or serial launcher, or wants tokens ranked by real (not bot) volume. Read-only; no key needed on the free tier.
+description: Check a Pump.fun (Solana) or Flap (BNB Chain) token, or Solana wallets, for on-chain rug signals with NoviCheck. Use when the user asks whether a memecoin is a rug or bundled, whether many of a token's wallets are under one control, who is behind its buys, whether a wallet is a sniper, bundler, volume bot or serial launcher, or wants tokens ranked by real (not bot) volume. Read-only; needs an API key, a free one takes 10 seconds on Telegram.
 ---
 
 # NoviCheck: on-chain rug signals for Pump.fun and Flap
@@ -10,30 +10,32 @@ NoviCheck reads every Pump.fun (Solana) and Flap (BNB Chain) launch straight fro
 ## When to use
 
 - "Is this Pump.fun / Flap token a rug?", "Are many of its wallets under one control?", "Was it bundled?", "Did the dev sell?", "How much of its volume is real?"
-- "Is this wallet a sniper / bundler / volume bot / serial launcher?" (Solana wallets, up to 100 at a time with a key, 10 without one)
+- "Is this wallet a sniper / bundler / volume bot / serial launcher?" (Solana wallets, up to 100 at a time)
 - "What is trending on Pump.fun by real volume?"
 
 ## How to call it
 
-Prefer the MCP server if the client has it: `https://novicheck.com/mcp` (Streamable HTTP, no key needed). Tools, all read-only: `check_token`, `check_wallets`, `wallet_record`, `label_proof`, `trending`, `alarm_feed`. To add it in Claude Code: `claude mcp add --transport http novicheck https://novicheck.com/mcp`.
+Prefer the MCP server if the client has it: `https://novicheck.com/mcp` (Streamable HTTP, the key in the `X-API-Key` header). Tools, all read-only: `check_token`, `check_wallets`, `wallet_record`, `label_proof`, `trending`, `alarm_feed`. To add it in Claude Code: `claude mcp add --transport http novicheck https://novicheck.com/mcp --header "X-API-Key: $NOVICHECK_KEY"`.
+
+The key: from 1 January 2027, 00:00 UTC, every call needs one. If the user has none, a free key takes 10 seconds: they send `/freekey` to https://t.me/novicheckRadarBot on Telegram. Never print the key.
 
 Otherwise use the REST API (base `https://novicheck.com/api/v1`, JSON):
 
 | Need | Call |
 |---|---|
 | One token's card: alarms (`flags`), real and fake volume, early buyers, holders, creator record | `GET /token/{address}` (Pump.fun mint, or a Flap `0x…` address) |
-| Labels for Solana wallets, with evidence (10 a call without a key, 100 with one) | `GET /check?wallets=addr1,addr2,…` |
+| Labels for Solana wallets, with evidence (up to 100 a call) | `GET /check?wallets=addr1,addr2,…` |
 | A wallet's record as launcher and funder | `GET /wallet/{address}` |
 | Tokens ranked by real volume | `GET /trending?venue=pump&window=5m&limit=30` (`venue=flap` for BNB Chain) |
-| Recent launches and alarms (10 minutes late without a key) | `GET /feed/demo` |
+| Recent launches and alarms (10 minutes late) | `GET /feed/demo` |
 
 Example:
 
 ```bash
-curl -s "https://novicheck.com/api/v1/token/<mint>" | jq '{name, mcap_usd, flags, real_volume, fake_volume}'
+curl -s -H "X-API-Key: $NOVICHECK_KEY" "https://novicheck.com/api/v1/token/<mint>" | jq '{name, mcap_usd, flags, real_volume, fake_volume}'
 ```
 
-Free limits: token cards up to 1 a second, 500 wallet checks a day. On a `429`, wait the `Retry-After` seconds. A key (`X-API-Key` header) raises the limits and makes the alarm feed live: https://novicheck.com/api.
+With a free key: 100 token cards a day, up to 1 a second, and 500 wallet checks a day. On a `429`, wait the `Retry-After` seconds. A paid key raises the limits and makes the alarm feed live: https://novicheck.com/api.
 
 ## Reading the answer
 

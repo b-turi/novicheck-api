@@ -1,7 +1,8 @@
 {
   "mcpServers": {
     "novicheck": {
-      "url": "https://novicheck.com/mcp"
+      "url": "https://novicheck.com/mcp",
+      "headers": { "X-API-Key": "<your key>" }
     }
   }
 }

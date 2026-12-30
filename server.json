@@ -3,7 +3,7 @@
   "name": "com.novicheck/radar",
   "title": "NoviCheck",
   "description": "Live Pump.fun launch alarms, token cards and labelled Solana wallets, read from the chain.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://novicheck.com/api",
   "repository": {
     "url": "https://github.com/b-turi/novicheck-api",
@@ -17,8 +17,8 @@
       "headers": [
         {
           "name": "X-API-Key",
-          "description": "Optional NoviCheck API key (novicheck.com/api) for the live alarm feed and higher limits.",
-          "isRequired": false,
+          "description": "NoviCheck API key. A free one takes 10 seconds: send /freekey to @novicheckRadarBot on Telegram. Paid keys: novicheck.com/api.",
+          "isRequired": true,
           "isSecret": true
         }
       ]
@@ -28,15 +28,15 @@
     {
       "registryType": "npm",
       "identifier": "novicheck-mcp",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "NOVICHECK_KEY",
-          "description": "Optional NoviCheck API key (novicheck.com/api) for the live alarm feed and higher limits.",
-          "isRequired": false,
+          "description": "NoviCheck API key. A free one takes 10 seconds: send /freekey to @novicheckRadarBot on Telegram. Paid keys: novicheck.com/api.",
+          "isRequired": true,
           "isSecret": true
         }
       ]

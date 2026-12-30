@@ -18,17 +18,16 @@ filters:
       # required: true                         # skip the coin when NoviCheck can't answer (default: buy anyway)
 ```
 
-The bot needs no new dependency. The check sends the coin's address and your NoviCheck key if you set one, nothing about your wallet.
+The bot needs no new dependency. The check sends the coin's address and your NoviCheck key, nothing about your wallet.
 
 ## Keys
 
 | | Cards a day | How |
 |---|---|---|
-| No key | 50 | nothing to do |
 | Free key | 100 | `/freekey` to [@novicheckRadarBot](https://t.me/novicheckRadarBot?start=freekey) on Telegram |
 | Paid key | no daily limit | [novicheck.com/api](https://novicheck.com/api) |
 
-Put the key in the `NOVICHECK_API_KEY` environment variable.
+From 1 January 2027, 00:00 UTC, every call needs a key. Put it in the `NOVICHECK_API_KEY` environment variable. Without one the check is undecided, and the bot buys unless you set `required: true`.
 
 ## What to expect
 

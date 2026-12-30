@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "novicheck"
-version = "1.0.0"
+version = "1.0.1"
 description = "Live Pump.fun launch alarms, token cards and labelled Solana wallets, read from the chain (NoviCheck API client)."
 readme = "README.md"
 license = "MIT"

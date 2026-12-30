@@ -8,7 +8,8 @@ Save this file next to the bot's `bots/` folder and list it in the bot's YAML:
           budget: 6
 
 It reads one token card from https://novicheck.com/api/v1/token/{mint}: facts seen on chain, never advice to buy or sell.
-Works without a key (50 cards a day). A free key (100 a day) or a paid one goes in the NOVICHECK_API_KEY variable.
+Needs a key in the NOVICHECK_API_KEY variable (from 1 January 2027, 00:00 UTC, without exception): a free one gives 100 cards a day,
+/freekey to @novicheckRadarBot on Telegram.
 MIT licence. Docs: https://novicheck.com/api.md
 """
 
@@ -85,7 +86,7 @@ class NoviCheck(PreBuyCheck):
     def _tell(self, status: int) -> None:
         """Say once why cards are missing: the bot logs only that the check could not decide."""
         why = {
-            401: "the key in NOVICHECK_API_KEY is unknown or has run out",
+            401: f"NOVICHECK_API_KEY needs a key that runs, a free one is enough: {KEYS}",
             429: f"the card limit is reached, or NoviCheck is busy; free and paid keys: {KEYS}",
         }.get(status)
         if why and status not in self._told:

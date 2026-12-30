@@ -1,7 +1,8 @@
 # Installing the NoviCheck MCP server
 
-These steps are for an AI assistant that installs MCP servers for its user. NoviCheck needs no account and no key to
-start; every tool is read-only.
+These steps are for an AI assistant that installs MCP servers for its user. The tools need an API key
+(from 1 January 2027, 00:00 UTC, without exception); a free one takes 10 seconds: the user sends `/freekey` to
+https://t.me/novicheckRadarBot on Telegram. Every tool is read-only.
 
 ## Option 1: remote server (preferred)
 
@@ -11,7 +12,8 @@ If the client supports Streamable HTTP, add this server:
 {
   "mcpServers": {
     "novicheck": {
-      "url": "https://novicheck.com/mcp"
+      "url": "https://novicheck.com/mcp",
+      "headers": { "X-API-Key": "<the user's key>" }
     }
   }
 }
@@ -30,15 +32,15 @@ or newer.
     "novicheck": {
       "command": "npx",
       "args": ["-y", "novicheck-mcp"],
-      "env": { "NOVICHECK_KEY": "" }
+      "env": { "NOVICHECK_KEY": "<the user's key>" }
     }
   }
 }
 ```
 
-## Optional key
+## The key
 
-Without a key the free limits apply and the alarm feed is 10 minutes late. If the user has a NoviCheck API key, send it
+With a free key the alarm feed is 10 minutes late; with a paid key it is live. Send the key
 as the `X-API-Key` header (remote server) or put it in `NOVICHECK_KEY` (local command). A free 3-day key for the live
 feed is on https://novicheck.com/api. Never print the key back to the user.
 
@@ -51,7 +53,7 @@ a Pump.fun mint the user gives you.
 
 - `check_token`: a Pump.fun or Flap token's alarms (many wallets under one control, bundle, big dev buy, volume bot, creator sold
   and more), real and fake volume, early buyers, holders and the creator's record.
-- `check_wallets`: labels and evidence for Solana wallets: up to 100 a call with an API key, 10 without one.
+- `check_wallets`: labels and evidence for Solana wallets: up to 100 a call.
 - `wallet_record`: a wallet's record as a launcher and as a funder.
 - `label_proof`: a wallet's labels with their Merkle proof against the root attested on Solana.
 - `trending`: tokens ranked by real trading volume.

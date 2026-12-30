@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // NoviCheck MCP server over stdio, for MCP clients that start a local command. Each JSON-RPC message from stdin goes
 // to the remote NoviCheck MCP server (https://novicheck.com/mcp, Streamable HTTP) and its answer comes back on stdout.
-// Optional: NOVICHECK_KEY (an API key: the live alarm feed and higher limits; a free 3-day key at novicheck.com/api).
+// NOVICHECK_KEY: your API key. A free one takes 10 seconds: /freekey to @novicheckRadarBot on Telegram. Paid: novicheck.com/api.
 import { createInterface } from "node:readline";
 
 const URL_ = process.env.NOVICHECK_MCP_URL || "https://novicheck.com/mcp";
 const KEY = process.env.NOVICHECK_KEY || "";
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 let protocol = null;
 
 const write = (obj) => process.stdout.write(JSON.stringify(obj) + "\n");
